@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://www.googletagmanager.com https://avatars.githubusercontent.com https://raw.githubusercontent.com",
   `connect-src 'self'${isDev ? " ws: wss:" : ""} https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com`,
   // The AetherForm demo (this site's /demos) and the live Emmaus and SyntaxLab sites are framed on /tools.
-  "frame-src 'self' https://emmaus-sepia.vercel.app https://syntaxlab-nine.vercel.app",
+  "frame-src 'self' https://emmaus.raymondvaldepenas.dev https://syntaxlab.raymondvaldepenas.dev",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

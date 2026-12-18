@@ -51,7 +51,7 @@ const LABELS: Record<Label, { name: string; color: string }> = {
 }
 
 /** The deployed app, shown as-is under "Live site". Keep in step with links.web in data/tools.ts. */
-const LIVE_URL = "https://emmaus-sepia.vercel.app"
+const LIVE_URL = "https://emmaus.raymondvaldepenas.dev"
 
 const QUESTION ="Does Romans 8:28 mean everything happens for a reason?"
 

@@ -9,7 +9,7 @@ import { DemoShell } from "@/components/tools/demo-shell"
  * frame-ancestors (apps/web/next.config.ts in the SyntaxLab repo). Keep LIVE_URL in step with
  * links.web in data/tools.ts.
  */
-const LIVE_URL = "https://syntaxlab-nine.vercel.app"
+const LIVE_URL = "https://syntaxlab.raymondvaldepenas.dev"
 
 const C = { sheet: "#FFFFFF", ink: "#18233A", graphite: "#5B6577", rule: "#D5DAE2" }
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--demo-accent)]"

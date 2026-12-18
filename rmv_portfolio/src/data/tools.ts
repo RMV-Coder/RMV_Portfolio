@@ -18,6 +18,7 @@ export type ToolSlug =
   | "veyra"
   | "omnigraph"
   | "aetherform"
+  | "buwisklaro"
 
 export type StatusTone = "live" | "beta" | "preview" | "building"
 
@@ -215,7 +216,7 @@ export const tools: Tool[] = [
     facts: ["Web app, installable on a phone", "Four public-domain translations", "About 2,850 automated tests"],
     status: { tone: "preview", label: "Alpha" },
     platforms: ["Web", "Android preview"],
-    links: { web: { label: "Open Emmaus", href: "https://emmaus-sepia.vercel.app" } },
+    links: { web: { label: "Open Emmaus", href: "https://emmaus.raymondvaldepenas.dev" } },
     screenshots: [
       {
         src: "/tools/emmaus-home.jpg",
@@ -261,7 +262,7 @@ export const tools: Tool[] = [
     note: "Practice exercises are in English so far, and the Filipino teaching notes are drafts until a specialist reviews them. The parser runs on a small home server, so it may be briefly offline during updates.",
     platforms: ["Web"],
     links: {
-      web: { label: "Open SyntaxLab", href: "https://syntaxlab-nine.vercel.app" },
+      web: { label: "Open SyntaxLab", href: "https://syntaxlab.raymondvaldepenas.dev" },
       source: "https://github.com/RMV-Coder/SyntaxLab",
     },
     accent: "#F5CF4A",
@@ -296,17 +297,19 @@ export const tools: Tool[] = [
         detail: "Turn any solution into an animated explanation, with a spoken voice-over on Windows.",
       },
     ],
-    facts: ["39 problem types", "Every answer double-checked", "Runs on your own machine"],
-    status: { tone: "building", label: "In development" },
-    platforms: ["Windows", "Web (self-hosted)"],
-    unavailable: "Not released yet",
-    links: {},
+    facts: ["39 problem types", "Every answer double-checked", "Videos render on your own PC"],
+    status: { tone: "live", label: "Live" },
+    note: "The solver runs on a small home server, so it may be briefly offline during updates. Turning a solution into a video needs the free Windows renderer.",
+    platforms: ["Web", "Windows (video renderer)"],
+    releaseRepo: "RMV-Coder/calculus-renderer",
+    releaseAssets: [{ match: ".exe", label: "Video renderer for Windows", platform: "Windows" }],
+    links: { web: { label: "Open Calculus Solver", href: "https://calculus.raymondvaldepenas.dev" } },
     accent: "#8C9EF5",
     builtWith: "Python, SymPy, Manim",
     engineering: [
       "A rule engine produces the steps, and a catalogue of 145 named rules and theorems tells you which law each step used. Every final answer is cross-checked against SymPy before it is shown.",
       "Solutions can be rendered as animations with Manim, with a voice-over on Windows. A companion renderer lets a hosted page produce the video on the visitor's own PC.",
-      "Works offline, with no cloud service, no account and no telemetry. When you are online, the web page loads its maths lettering and fonts from public sites. Without a connection it shows the maths as plain text.",
+      "The public site at calculus.raymondvaldepenas.dev runs on a home server behind a Cloudflare Tunnel, with no account and no telemetry. It can also run entirely offline on your own machine.",
     ],
   },
   {
@@ -447,6 +450,52 @@ export const tools: Tool[] = [
       "Data lives in SQLite on the phone. Updates are signed and checked before install, and the app snapshots the database and writes a backup before every migration or update.",
       "The hub, built for a Raspberry Pi 5 and so far tested on a laptop, fuses two to four calibrated cameras into one 3D view of the lifter.",
       "The demo on this page is the app's own web build, republished with every release, so it shows exactly what ships.",
+    ],
+  },
+  {
+    slug: "buwisklaro",
+    figure: "09",
+    name: "BuwisKlaro",
+    kind: "Tax guide",
+    gist: "PH taxes, made clear",
+    tagline: "Philippine taxes, explained one step at a time.",
+    pitch:
+      "BuwisKlaro helps people in the Philippines understand what the BIR expects of them, starting with employees who are taking on freelance work. Describe what is changing and it builds a checklist you approve, with the official source behind every step and reminders before each deadline.",
+    benefits: [
+      {
+        title: "Know what applies to you",
+        detail: "It keeps your work, your BIR registration and your tax category apart, so a plan fits your situation rather than a generic one.",
+      },
+      {
+        title: "Every step has a source",
+        detail: "Each step links to the official BIR form, issuance or guide behind it, so you can check it yourself.",
+      },
+      {
+        title: "Nothing changes without you",
+        detail: "It guides and reminds; it never files or edits your registration. You approve the plan, and reminders go to your email or calendar.",
+      },
+    ],
+    facts: ["Web app, installable on a phone", "Grounded in official BIR sources", "Subscription service, launching soon"],
+    status: { tone: "building", label: "In development" },
+    note: "A pilot in active development, launching soon as a subscription service at its own address. It is guidance, not professional tax advice, and no tax rule is published before it has been reviewed.",
+    platforms: ["Web"],
+    unavailable: "Launching soon",
+    links: {},
+    screenshots: [
+      {
+        src: "/tools/buwisklaro-dashboard.png",
+        alt: "BuwisKlaro's overview for a fictional freelancer: an active plan from employed to freelance, a five-step checklist and a calendar with a personal review date",
+        width: 1360,
+        height: 1048,
+      },
+    ],
+    accent: "#2E9E6E",
+    builtWith: "Next.js, Supabase, Postgres",
+    engineering: [
+      "The tax domain is modelled before the interface: work activities, BIR registration, reported tax category and personal goals are separate records, so a change in one never silently rewrites another.",
+      "Answers come from a library of official BIR sources searched by keyword and by meaning together (hybrid retrieval with pgvector), and no rule is shown until it has a reviewed coverage entry.",
+      "Supabase Postgres with row-level security. The migration chain and role isolation are tested against an embedded Postgres with pgvector, and the API is designed contract-first in OpenAPI with generated types.",
+      "Reads BIR registration emails and ORUS notices you choose to import, and reminders go out by email or as calendar events you approve one by one.",
     ],
   },
 ]

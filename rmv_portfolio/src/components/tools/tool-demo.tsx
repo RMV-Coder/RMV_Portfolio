@@ -18,6 +18,7 @@ const HINTS: Record<ToolSlug, string> = {
   veyra: "Try it: make the mistake, then undo it",
   omnigraph: "Trace a checkout, then tap any circle to follow it",
   aetherform: "The real app with sample data. Open Log, then Count with camera.",
+  buwisklaro: "Approve the plan, then tick off a step to see its source.",
 }
 
 /** Holds the demo's exact footprint, caption included, so nothing jumps when it loads. */
@@ -69,6 +70,7 @@ const demos: Record<ToolSlug, React.ComponentType> = {
   veyra: load("veyra", () => import("@/components/tools/demos/veyra-demo")),
   omnigraph: load("omnigraph", () => import("@/components/tools/demos/omnigraph-demo")),
   aetherform: load("aetherform", () => import("@/components/tools/demos/aetherform-demo")),
+  buwisklaro: load("buwisklaro", () => import("@/components/tools/demos/buwisklaro-demo")),
 }
 
 /**
