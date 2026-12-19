@@ -2,6 +2,7 @@ import {
   BookOpen,
   Dumbbell,
   KeyRound,
+  Landmark,
   ListTree,
   PanelLeft,
   Sigma,
@@ -21,6 +22,7 @@ export const toolIcons: Record<ToolSlug, LucideIcon> = {
   veyra: Undo2,
   omnigraph: Waypoints,
   aetherform: Dumbbell,
+  buwisklaro: Landmark,
 }
 
 const toneClass: Record<StatusTone, string> = {
